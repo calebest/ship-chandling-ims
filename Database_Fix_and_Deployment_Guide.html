@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Fix & Deployment Guide</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #16a085;
+        }
+        ol {
+            margin-bottom: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        .highlight {
+            background-color: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 10px;
+            margin: 20px 0;
+        }
+        @media print {
+            .no-print {
+                display: none;
+            }
+            body {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="no-print" style="text-align: right; margin-bottom: 20px;">
+        <button onclick="window.print()" style="padding: 10px 20px; background-color: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;">
+            Save as PDF
+        </button>
+    </div>
+
+    <h1>System Setup & Deployment Guide</h1>
+    <p>This document contains the step-by-step instructions to fix your database password and fully deploy the Real-Time Distributed Inventory Management System.</p>
+
+    <div class="highlight">
+        <strong>Default Admin Credentials:</strong><br>
+        Username: <code>admin</code><br>
+        Password: <code>admin123</code>
+    </div>
+
+    <h2>Part 1: Fixing the Database Password</h2>
+    <p>If you imported the database before the password hash was corrected, you need to "drop" (delete) the old database and re-import the updated one to ensure your password is set to <code>admin123</code>.</p>
+    <ol>
+        <li>Open your web browser and go to <strong>phpMyAdmin</strong> (<code>http://localhost/phpmyadmin</code>).</li>
+        <li>On the left-hand sidebar, click on your database: <code>ship_chandling_db</code>.</li>
+        <li>At the top of the screen, click on the <strong>Operations</strong> tab.</li>
+        <li>Scroll down to the bottom right and look for the red text that says <strong>Drop the database (DROP)</strong>. Click it and confirm. (This deletes the database).</li>
+        <li>On the left-hand sidebar, click <strong>New</strong> to create a new database.</li>
+        <li>Name it exactly <code>ship_chandling_db</code> and click <strong>Create</strong>.</li>
+        <li>Click on your newly created database on the left, then click the <strong>Import</strong> tab at the top.</li>
+        <li>Click <strong>Choose File</strong> and select the <code>maggie/database/schema.sql</code> file from your project folder.</li>
+        <li>Scroll to the bottom and click <strong>Go</strong>. Your database is now fresh and the password is fixed!</li>
+    </ol>
+
+    <h2>Part 2: Running the System Locally</h2>
+    <p>To run the software on your computer for testing and defense presentations, follow these steps:</p>
+    <ol>
+        <li>Ensure you have <strong>XAMPP</strong> installed on your Windows machine.</li>
+        <li>Open the XAMPP Control Panel and click <strong>Start</strong> next to both <strong>Apache</strong> and <strong>MySQL</strong>.</li>
+        <li>Locate your project folder named <code>maggie</code>.</li>
+        <li>Copy or move the entire <code>maggie</code> folder into your XAMPP web directory, which is usually located at <code>C:\xampp\htdocs\</code>.</li>
+        <li>Open your web browser (Chrome, Edge, Firefox) and type the following address: <code>http://localhost/maggie/login.php</code></li>
+        <li>Log in using the admin credentials provided at the top of this document.</li>
+    </ol>
+
+    <h2>Part 3: Hosting Online (Production Deployment)</h2>
+    <p>If you intend to make the system available on the internet, follow this general process:</p>
+    <ol>
+        <li>Purchase a domain name (e.g., <code>yourcompany.com</code>) and a Linux-based Shared Web Hosting plan (like cPanel).</li>
+        <li>In your hosting control panel, find the <strong>MySQL Databases</strong> section. Create a new database and a new database user. Grant the user all privileges.</li>
+        <li>Open <strong>phpMyAdmin</strong> within your hosting control panel and use the <strong>Import</strong> tab to upload your <code>schema.sql</code> file, exactly as you did locally.</li>
+        <li>Open the <code>maggie/includes/config.php</code> file using a text editor on your computer. Update the <code>DB_HOST</code>, <code>DB_USER</code>, <code>DB_PASS</code>, and <code>DB_NAME</code> variables to match the live database credentials provided by your hosting company.</li>
+        <li>Use an FTP client (such as FileZilla) or your hosting's File Manager to upload all the files inside the <code>maggie</code> folder directly into the <code>public_html</code> directory of your web server.</li>
+        <li>Your system is now live and can be accessed by anyone using your domain name!</li>
+    </ol>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+# ========================
+# PHP / XAMPP
+# ========================
+# Ignore local config overrides if you ever create one
+includes/config.local.php
+
+# ========================
+# Environment & Secrets
+# ========================
+.env
+.env.local
+.env.*.local
+
+# ========================
+# OS Files
+# ========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ========================
+# Editor / IDE
+# ========================
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# ========================
+# Logs & Temp
+# ========================
+*.log
+/tmp/
